@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e94f77" />
+  <title>Untuk Kamu, Sayangku ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root { --pink:#f75b82; --dark:#381a27; --soft:#fff3f5; --cream:#fffaf7; --gold:#f3b258; --ink:#5c3141; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--dark); background:var(--cream); font-family:"DM Sans",sans-serif; overflow-x:hidden; }
+    .page { width:min(100%, 520px); margin:auto; background:var(--cream); min-height:100vh; overflow:hidden; position:relative; }
+    .hero { min-height:100svh; padding:42px 24px 34px; position:relative; display:flex; flex-direction:column; justify-content:space-between; isolation:isolate; background:linear-gradient(150deg,#ffd8e1 0%,#fff2e7 67%,#fffaf7 100%); }
+    .hero::before,.hero::after { content:""; position:absolute; border-radius:50%; z-index:-1; filter:blur(1px); opacity:.55; }
+    .hero::before { width:280px; height:280px; background:#ffc4d2; top:-90px; right:-100px; }
+    .hero::after { width:230px; height:230px; background:#ffe0a7; bottom:-90px; left:-110px; }
+    .eyebrow { margin:0; font-size:.72rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:#ad526b; }
+    h1,h2 { font-family:"Playfair Display",serif; }
+    h1 { font-size:clamp(3.1rem,13vw,4.6rem); line-height:.94; letter-spacing:-.06em; margin:0; }
+    h1 i { color:var(--pink); font-weight:600; }
+    .hero-copy { margin:18px 0 0; max-width:330px; font-size:1rem; line-height:1.65; color:var(--ink); }
+    .hero-photo { width:154px; height:188px; position:absolute; right:22px; top:36%; transform:rotate(8deg); padding:8px 8px 26px; background:white; box-shadow:0 16px 35px #a44c6550; animation:float 4s ease-in-out infinite; }
+    .hero-photo img { width:100%; height:100%; object-fit:cover; }
+    .heart { color:var(--pink); font-size:1.5rem; animation:pulse 1.6s ease-in-out infinite; display:inline-block; }
+    .scroll-link { color:var(--dark); font-size:.8rem; font-weight:700; text-decoration:none; display:flex; align-items:center; gap:9px; }
+    .scroll-link span { width:29px; height:29px; display:grid; place-items:center; border:1px solid #c58496; border-radius:50%; font-size:1rem; }
+    .section { padding:74px 24px; }
+    .section-tag { color:#c86782; font-size:.75rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; margin:0 0 11px; }
+    h2 { font-size:2.45rem; line-height:1.02; letter-spacing:-.05em; margin:0 0 24px; }
+    .letter { background:#fff; border-radius:20px; padding:25px; box-shadow:0 12px 35px #74374a11; position:relative; }
+    .letter::before { content:"♡"; position:absolute; right:18px; top:10px; color:#ffc0cf; font-size:2rem; }
+    .letter p { font-size:.96rem; line-height:1.8; color:var(--ink); margin:0 0 16px; }
+    .letter p:last-child { margin-bottom:0; font-family:"Playfair Display",serif; font-size:1.3rem; font-style:italic; color:var(--pink); }
+    .reasons { background:var(--dark); color:#fff6f4; padding:71px 24px; }
+    .reasons .section-tag { color:#ffb4c8; }
+    .reasons h2 { color:#fff6f4; }
+    .reason { display:flex; gap:16px; padding:17px 0; border-top:1px solid #ffffff26; align-items:flex-start; }
+    .reason:last-child { border-bottom:1px solid #ffffff26; }
+    .reason-number { color:#f8a9bc; font-family:"Playfair Display",serif; font-style:italic; font-size:1.55rem; line-height:1; }
+    .reason strong { display:block; font-size:.98rem; margin:0 0 4px; }
+    .reason p { margin:0; color:#f5cfd8; font-size:.85rem; line-height:1.55; }
+    .gallery { background:#fff0f3; }
+    .gallery-grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:180px 130px; gap:10px; }
+    .photo { margin:0; overflow:hidden; border-radius:15px; position:relative; background:#efb0be; }
+    .photo:first-child { grid-row:span 2; }
+    .photo img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .photo:hover img { transform:scale(1.07); }
+    .photo figcaption { position:absolute; bottom:0; left:0; right:0; padding:18px 10px 9px; color:white; font-size:.73rem; background:linear-gradient(transparent,rgba(31,7,14,.56)); }
+    .timeline { padding-bottom:15px; }
+    .moment { display:grid; grid-template-columns:70px 1fr; gap:16px; position:relative; padding-bottom:31px; }
+    .moment::before { content:""; position:absolute; left:31px; top:24px; bottom:0; width:1px; background:#efb7c5; }
+    .moment:last-child::before { display:none; }
+    .date { color:var(--pink); font-size:.72rem; font-weight:700; line-height:1.4; text-transform:uppercase; }
+    .dot { width:10px; height:10px; background:var(--pink); border-radius:50%; position:absolute; left:27px; top:3px; box-shadow:0 0 0 5px #ffe8ed; }
+    .moment h3 { margin:0 0 5px; font-size:1rem; }
+    .moment p { margin:0; color:var(--ink); font-size:.87rem; line-height:1.6; }
+    .music { background:linear-gradient(135deg,#f47795,#e84c78); padding:62px 24px 69px; color:white; text-align:center; }
+    .music h2 { color:white; margin-bottom:11px; }
+    .music > p { line-height:1.6; margin:0 auto 25px; max-width:300px; color:#ffe7ec; font-size:.9rem; }
+    .player { display:flex; align-items:center; gap:14px; background:#ffffff23; border:1px solid #ffffff38; padding:12px; text-align:left; border-radius:18px; backdrop-filter:blur(7px); }
+    .play { width:43px; height:43px; border:0; border-radius:50%; background:#fff; color:var(--pink); font-size:1rem; cursor:pointer; flex:none; }
+    .track { min-width:0; flex:1; }
+    .track strong,.track small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .track strong { font-size:.85rem; }.track small { margin-top:4px; color:#ffe1e8; font-size:.72rem; }
+    .progress { height:3px; background:#ffffff55; margin-top:8px; border-radius:10px; overflow:hidden; }.progress span { display:block; height:100%; width:0; background:white; }
+    .closing { text-align:center; padding:75px 24px 45px; background:#fffaf7; }
+    .closing .big-heart { font-size:3rem; color:var(--pink); animation:pulse 1.6s ease-in-out infinite; }
+    .closing h2 { margin:14px 0; font-size:2.8rem; }.closing p { color:var(--ink); line-height:1.7; margin:0 auto; max-width:300px; }
+    .signature { color:var(--pink)!important; font-family:"Playfair Display",serif; font-size:1.3rem; font-style:italic; margin-top:18px!important; }
+    .footer { text-align:center; color:#b98998; font-size:.72rem; padding:0 20px 28px; background:#fffaf7; }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .65s ease, transform .65s ease; }.reveal.visible { opacity:1; transform:none; }
+    .sparkle { position:absolute; pointer-events:none; color:#fff; animation:rise linear forwards; z-index:5; }
+    @keyframes float { 50% { transform:rotate(5deg) translateY(-9px); } } @keyframes pulse { 50% { transform:scale(1.14); } } @keyframes rise { to { transform:translate(var(--x),-120px) rotate(120deg); opacity:0; } }
+    @media (min-width:521px) { body { padding:20px; background:linear-gradient(120deg,#fde5eb,#fff4e8); }.page { border-radius:24px; box-shadow:0 20px 55px #76405526; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" id="home">
+      <p class="eyebrow">Sebuah pesan kecil untuk</p>
+      <div>
+        <h1>Hai,<br><i>sayang.</i></h1>
+        <p class="hero-copy">Ini bukan sekadar halaman. Ini tempat kecil untuk semua rasa yang sulit aku ucapkan setiap hari. <span class="heart">♥</span></p>
+      </div>
+      <figure class="hero-photo"><img id="heroImage" alt="Foto kita berdua"></figure>
+      <a class="scroll-link" href="#surat">baca sampai habis <span>↓</span></a>
+    </section>
+
+    <section class="section reveal" id="surat">
+      <p class="section-tag">untuk orang favoritku</p>
+      <h2>Ada banyak hal yang ingin aku bilang.</h2>
+      <article class="letter" id="letterText"></article>
+    </section>
+
+    <section class="reasons reveal">
+      <p class="section-tag">alasan sederhana</p>
+      <h2>Kenapa aku memilih kamu, lagi dan lagi.</h2>
+      <div id="reasonList"></div>
+    </section>
+
+    <section class="section gallery reveal">
+      <p class="section-tag">potongan kenangan</p>
+      <h2>Foto-foto yang selalu bikin aku senyum.</h2>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="section reveal">
+      <p class="section-tag">cerita kita</p>
+      <h2>Hal kecil yang jadi besar karena ada kamu.</h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="music reveal">
+      <p class="section-tag">lagu kita</p>
+      <h2>Putar ini, ya.</h2>
+      <p>Aku pilih lagu ini supaya setiap nadanya ikut memeluk kamu dari jauh.</p>
+      <div class="player">
+        <button class="play" id="playButton" aria-label="Putar musik">▶</button>
+        <div class="track"><strong id="songTitle"></strong><small id="songArtist"></small><div class="progress"><span id="progressBar"></span></div></div>
+      </div>
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+
+    <section class="closing reveal">
+      <div class="big-heart">♥</div>
+      <h2>Terima kasih sudah ada.</h2>
+      <p id="closingText"></p>
+      <p class="signature" id="signature"></p>
+    </section>
+    <footer class="footer">dibuat dengan segenap rasa ♡</footer>
+  </main>
+
+  <script>
+    /* ================================================================
+       UBAH ISI KARTU DI SINI — foto bisa berupa file lokal (mis. foto1.jpg)
+       atau URL gambar. Musik bisa misalnya: musik-kita.mp3
+       ================================================================ */
+    const KARTU = {
+      untuk: "Sayangku",
+      dari: "Aku yang selalu sayang kamu",
+      fotoUtama: "Fauzia Amnisa.jpeg",
+      surat: [
+        "Hai kamu, orang yang tiba-tiba membuat hari-hariku terasa lebih hangat.",
+        "Aku tahu kita tidak selalu punya hari yang sempurna. Kadang ada salah paham, ada lelah, ada jarak, dan ada hal-hal kecil yang membuat kita sama-sama diam. Tapi di tengah semua itu, aku tetap ingin pulang ke kamu.",
+        "Terima kasih karena sudah hadir dengan caramu sendiri. Terima kasih untuk tawa kecil, kabar sederhana, kesabaran, dan semua hal yang mungkin kamu anggap biasa—padahal buat aku, itu sangat berarti.",
+        "Kalau nanti harimu berat, ingat ya: kamu tidak harus selalu kuat. Ada aku yang siap dengar cerita kamu. Dan kalau aku sedang menyebalkan, tolong ingatkan aku bahwa kita satu tim.",
+        "Aku sayang kamu, hari ini, besok, dan di banyak hari setelahnya."
+      ],
+      alasan: [
+        ["Cara kamu memahami", "Kamu selalu berusaha mengerti, bahkan saat kata-kataku berantakan."],
+        ["Tawa kamu", "Entah kenapa, tawa kamu punya cara sendiri untuk memperbaiki hariku."],
+        ["Hal-hal kecil", "Pesan singkat, perhatian sederhana, dan kebiasaan kecilmu selalu terasa spesial."],
+        ["Karena kamu adalah kamu", "Tidak perlu alasan yang rumit. Aku nyaman dan bahagia ketika bersama kamu."]
+      ],
+      galeri: [
+        ["Photo Booth.jpeg", "Kenangan kita"],
+        ["Photo Booth 2.jpeg", "Momen manis"],
+        ["Photo Booth 3.jpeg", "Selalu berdua"],
+      ],
+      kenangan: [
+        ["Awal kita", "Dari obrolan sederhana, aku tidak menyangka kamu akan jadi seseorang yang begitu penting."],
+        ["Hari paling lucu", "Kita tertawa sampai lupa waktu. Semoga nanti masih ada banyak tawa seperti itu."],
+        ["Hari ini", "Aku masih memilih kamu. Dengan semua cerita, kekurangan, dan mimpi yang kita punya."],
+        ["Hari nanti", "Aku ingin membuat lebih banyak kenangan—perlahan, tanpa terburu-buru, sama kamu."]
+      ],
+      musik: { judul: "Kita Lewati Berdua", penyanyi: "Overnight", file: "Overnight - Kita Lewati Berdua (Official Lyric Video) - (128 Kbps).mp3" },
+      penutup: "Semoga halaman kecil ini bisa jadi pengingat: di mana pun kamu berada, ada seseorang yang selalu mendoakan dan menyayangi kamu.",
+    };
+
+    document.title = `Untuk ${KARTU.untuk} ♡`;
+    const heroImage = document.querySelector("#heroImage");
+    const galleryGrid = document.querySelector("#galleryGrid");
+    const audio = document.querySelector("#audio"), play = document.querySelector("#playButton"), bar = document.querySelector("#progressBar");
+    const songTitle = document.querySelector("#songTitle"), songArtist = document.querySelector("#songArtist");
+    const renderHero = () => { heroImage.src = KARTU.fotoUtama; heroImage.alt = `Foto ${KARTU.untuk}`; };
+    const renderGallery = () => { galleryGrid.innerHTML = KARTU.galeri.map(g => `<figure class="photo"><img src="${g[0]}" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join(""); };
+    const renderMusic = () => { songTitle.textContent = KARTU.musik.judul; songArtist.textContent = KARTU.musik.penyanyi; audio.src = KARTU.musik.file; };
+    renderHero();
+    document.querySelector("#letterText").innerHTML = KARTU.surat.map((p, i) => `<p>${p}</p>`).join("");
+    document.querySelector("#reasonList").innerHTML = KARTU.alasan.map((r,i) => `<article class="reason"><span class="reason-number">0${i+1}</span><div><strong>${r[0]}</strong><p>${r[1]}</p></div></article>`).join("");
+    renderGallery();
+    document.querySelector("#timeline").innerHTML = KARTU.kenangan.map((m,i) => `<article class="moment"><div class="date">bab ${String(i+1).padStart(2,"0")}</div><i class="dot"></i><div><h3>${m[0]}</h3><p>${m[1]}</p></div></article>`).join("");
+    renderMusic();
+    document.querySelector("#closingText").textContent = KARTU.penutup;
+    document.querySelector("#signature").textContent = `Dengan sayang, ${KARTU.dari} ♡`;
+
+    play.addEventListener("click", async () => { try { audio.paused ? await audio.play() : audio.pause(); } catch { alert("File musik tidak dapat diputar. Periksa nama file pada konfigurasi KARTU."); } });
+    audio.addEventListener("play", () => play.textContent = "❚❚"); audio.addEventListener("pause", () => play.textContent = "▶");
+    audio.addEventListener("timeupdate", () => { bar.style.width = audio.duration ? `${audio.currentTime / audio.duration * 100}%` : "0"; });
+    const observer = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add("visible"); }), {threshold:.13});
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    setInterval(() => { const h=document.createElement("span"); h.className="sparkle"; h.textContent=Math.random()>.45?"♥":"✦"; h.style.left=`${20+Math.random()*80}%`; h.style.bottom="9%"; h.style.setProperty("--x", `${-45+Math.random()*90}px`); h.style.animationDuration=`${2+Math.random()*2}s`; document.querySelector(".hero").append(h); setTimeout(()=>h.remove(),4100); },1050);
+  </script>
+</body>
+</html>
